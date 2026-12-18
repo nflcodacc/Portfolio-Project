@@ -1,8 +1,79 @@
-.about-page {
-    box-sizing:border-box;
-    margin-left: 60px;
+@mixin centerElement {
+  display: flex;
+  align-items: center;
+};
+
+@keyframes pageTransition {
+    from {
+        opacity: 0.2;
+        transform: translateX(-1000px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0%); 
+    }
+}
+
+.contact {
+    width: 40%;
+    max-width: 600px;
     min-height: 100vh;
-    font-size: 1.6rem;
-    padding: 2rem;
-    color: white;
+    margin-left: 60px;
+
+    background: white;
+    box-sizing: border-box;
+    animation: pageTransition 0.9s ease-in-out;
+
+    .form {
+        @include centerElement;
+        flex-direction: column;
+        width: 100%;
+        margin: 0 auto;
+        max-width: 400px;
+        box-sizing: border-box;
+
+        .email,
+        .inquiry {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        .email {
+            .email-area {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .email-btn {
+                width: 100%;
+                font-size: 18px;
+            }
+
+            label {
+                display: block;
+                font-size: 18px;
+            }
+        }
+
+        .inquiry {
+            .inquiry-area {
+                width: 100%;
+                height: 300px;
+                box-sizing: border-box;
+                resize: vertical;
+            }
+
+            .inquiry-submit {
+                width: 100%;
+                font-size: 18px;
+            }
+
+            label {
+                display: block;
+                font-size: 18px;
+            }
+        }
+    }
 }
