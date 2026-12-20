@@ -15,7 +15,7 @@
 }
 
 .contact {
-    width: 50%;
+    width: 45%;
     max-width: 800px;
     min-height: 100vh;
     margin-left: 60px;
@@ -26,78 +26,99 @@
 
     .form {
         @include centerElement;
-        flex-direction: column;
         width: 100%;
-        margin: 0 auto;
         max-width: 800px;
+        flex-direction: column;
+        margin: 0 auto;
         box-sizing: border-box;
 
-        .inquiry,
-        .subject {
-            width: 100%;
-            max-width: 400px;
-            padding: 12px;
+        .row-container,
+        .column-container {
             box-sizing: border-box;
-        }
-
-        .email-area,
-        .name-area {
             resize: none;
+
         }
 
-        .email {
-            .email-area {
-                width: 40%;
-                box-sizing: border-box;
-                margin-left: 188px;
-                font-size: 25px;
-            }
-        }
+        .row-container {
+            display: flex;
+            flex-direction: row;
+            width: 75%;
+            box-sizing: border-box;
+            margin-top: 40%;
+            border: 1px solid #000000;
 
-        .name {
-            .name-area {
-                width: 40%;
-                box-sizing: border-box;
-                margin-left: 188px;
-                font-size: 25px;
-            }
-        }
-
-        .subject {
-            .subject-area {
-                box-sizing: border-box;
-                resize: vertical;
-
+            .name {
                 width: 100%;
-                height: 75px;
-                box-sizing: border-box;
-                font-size: 25px;
-            }
-        }
+                min-width: 0;
 
-        .inquiry {
-            .inquiry-area {
+                .name-area {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
+                }
+            }
+
+            .email {
                 width: 100%;
-                height: 200px;
-                box-sizing: border-box;
-                resize: vertical;
+                min-width: 0;
 
-                font-size: 25px;
-                color: #000000;
-            }
-
-            .form-submit {
-                width: 50%;
-                font-size: 18px;
-                margin-left: 188px;
-                padding: 8px;
-                background-color: transparent;
-                border: 1px solid #000000;
-
-                &:hover {
-                    background-color: #FFFF05;
+                .email-area {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
                 }
             }
         }
+
+        .column-container {
+            display: flex;
+            flex-direction: column;
+            width: 75%;
+            height: 200px;
+            box-sizing: border-box;
+            border: 1px solid #000000;
+
+            .subject {
+                width: 100%;
+                min-width: 0;
+
+                .subject-area {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
+                }
+            }
+
+            .inquiry {
+                display:flex;
+                height: 75%;
+                max-height: 200px;
+                width: 100%;
+                min-width: 0;
+
+                .inquiry-area {
+                    display: block;
+                    width: 100%;
+                    max-width: 100%;
+                    box-sizing: border-box;
+                }
+            }
+        }
+        .form-submit {
+            width: 50%;
+            font-size: 18px;
+            margin-left: 188px;
+            padding: 8px;
+            background-color: transparent;
+            border: 1px solid #000000;
+
+            &:hover {
+                background: #FFFF05;
+                color:#FFE3B3;
+            }
+        }       
     }
 }

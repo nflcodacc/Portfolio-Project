@@ -32,6 +32,7 @@ export default function Contact() {
     return (
         <section className="contact">
             <div className="form">
+                <div className="row-container">
                 <form className="name">
                     <textarea
                         placeholder="Name"
@@ -39,8 +40,7 @@ export default function Contact() {
                         onChange={(e) => setName(e.target.value)}
                         required
                         disabled={isSubmitting}
-                    >
-                    </textarea>
+                    />
                 </form>
                 <form className="email">
                     <textarea 
@@ -52,14 +52,16 @@ export default function Contact() {
                         disabled={isSubmitting}
                     />
                 </form>
+                </div>
+                <div className="column-container">
                 <form className="subject">
-                    <input
+                    <textarea
                         placeholder="Subject"
                         className="subject-area"
                         onChange={(e) => setSubject(e.target.value)}
                         required
-                        disabled={isSubmitting}>
-                    </input>
+                        disabled={isSubmitting}
+                    />
                 </form>
                 <form className="inquiry">
                     <textarea 
@@ -69,13 +71,14 @@ export default function Contact() {
                         required
                         disabled={isSubmitting}
                     />
-                    <input
+                </form>
+                </div>
+                 <input
                     className="form-submit" 
                     type="submit" 
                     value="Submit"
                     />
-                </form>
-            </div>
+                </div>
             <div className="content"></div>
         </section>
     )
