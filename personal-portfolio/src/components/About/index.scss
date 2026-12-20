@@ -20,7 +20,7 @@
     min-height: 100vh;
     margin-left: 60px;
 
-    background: #FFE3B3;
+    background: #948342;
     box-sizing: border-box;
     animation: pageTransition 0.9s ease-in-out;
 
@@ -31,21 +31,72 @@
         flex-direction: column;
         margin: 0 auto;
         box-sizing: border-box;
-
+        
         .row-container,
         .column-container {
             box-sizing: border-box;
+        }
+        
+        .name-area,
+        .email-area,
+        .subject-area
+        {
             resize: none;
-
         }
 
+        .name-area,
+        .email-area,
+        .subject-area,
+        .inquiry-area
+        {
+            font-family: coolvetica;
+            background-color: #a43108;
+            color: #fff;
+        }
+
+        .name,
+        .email,
+        .subject,
+        .inquiry {
+            position: relative;
+
+            .focus-area {
+            position: absolute;
+            left: 1px;
+            right: 1px;
+            bottom: 3px;
+            height: 2px;
+            
+            background: #ebd48f;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 250ms ease;
+            pointer-events: none;
+            }
+
+            &:focus-within .focus-area{
+            transform: scaleX(1);
+            }
+        }
+        
+        textarea:focus {
+            outline: none;
+        }
+
+        textarea::placeholder {
+            transition: opacity 250ms ease;
+        }
+
+        textarea:focus::placeholder {
+            opacity: 0;
+        }
+        
         .row-container {
             display: flex;
             flex-direction: row;
             width: 75%;
             box-sizing: border-box;
-            margin-top: 40%;
-            border: 1px solid #000000;
+            margin-top: 35%;
 
             .name {
                 width: 100%;
@@ -62,6 +113,7 @@
             .email {
                 width: 100%;
                 min-width: 0;
+                margin-left: 3px;
 
                 .email-area {
                     display: block;
@@ -76,13 +128,13 @@
             display: flex;
             flex-direction: column;
             width: 75%;
-            height: 200px;
+            height: auto;
             box-sizing: border-box;
-            border: 1px solid #000000;
 
             .subject {
                 width: 100%;
                 min-width: 0;
+                margin-top: 5px;
 
                 .subject-area {
                     display: block;
@@ -94,20 +146,41 @@
 
             .inquiry {
                 display:flex;
-                height: 75%;
-                max-height: 200px;
+                height: auto;
+                min-height: 100px;
+                max-height: auto;
                 width: 100%;
                 min-width: 0;
+                margin-top: 5px;
 
                 .inquiry-area {
                     display: block;
                     width: 100%;
                     max-width: 100%;
                     box-sizing: border-box;
+                    resize:vertical;
                 }
+            }   
+        }
+
+        .form-submit {
+            width: 20%;
+            font-size: 16px;
+            padding: 8px;
+            background-color: transparent;
+            border: 1px solid #a43108;
+            margin-left: 55%;
+            margin-top: 7px;
+
+            &:hover {
+                background-color: #ebd48f;
+                color: #a43108;
             }
         }
-        .form-submit {
+    }
+}
+
+/* .form-submit {
             width: 50%;
             font-size: 18px;
             margin-left: 188px;
@@ -119,6 +192,4 @@
                 background: #FFFF05;
                 color:#FFE3B3;
             }
-        }       
-    }
-}
+        }    */

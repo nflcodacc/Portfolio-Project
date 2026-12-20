@@ -25,7 +25,7 @@ const Sidebar = () => {
             className="Home"
             to="/Home"
             onClick={() => setShowNav(false)}>
-                <FontAwesomeIcon icon={faHome} color="#4d4d4e"/>
+                <FontAwesomeIcon icon={faHome} color="#ebd48f"/>
             </NavLink>
 
             <NavLink 
@@ -34,7 +34,7 @@ const Sidebar = () => {
             className="about" 
             to="/About"
             onClick={() => setShowNav(false)}>
-                <FontAwesomeIcon icon={faUser} color="#4d4d4e"/>
+                <FontAwesomeIcon icon={faUser} color="#ebd48f"/>
             </NavLink>
 
             <NavLink 
@@ -43,7 +43,7 @@ const Sidebar = () => {
             className="mail"
             to="/Contact"
             onClick={() => setShowNav(false)}>
-                <FontAwesomeIcon icon={faEnvelope} color="#4d4d4e"/>
+                <FontAwesomeIcon icon={faEnvelope} color="#ebd48f"/>
             </NavLink>
         </nav>
     </div>

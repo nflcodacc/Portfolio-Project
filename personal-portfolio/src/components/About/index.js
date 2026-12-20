@@ -41,6 +41,7 @@ export default function Contact() {
                         required
                         disabled={isSubmitting}
                     />
+                    <span className='focus-area' aria-hidden='true'></span>
                 </form>
                 <form className="email">
                     <textarea 
@@ -51,6 +52,7 @@ export default function Contact() {
                         required
                         disabled={isSubmitting}
                     />
+                    <span className='focus-area' aria-hidden='true'></span>
                 </form>
                 </div>
                 <div className="column-container">
@@ -62,6 +64,7 @@ export default function Contact() {
                         required
                         disabled={isSubmitting}
                     />
+                    <span className='focus-area' aria-hidden='true'></span>
                 </form>
                 <form className="inquiry">
                     <textarea 
@@ -71,6 +74,7 @@ export default function Contact() {
                         required
                         disabled={isSubmitting}
                     />
+                    <span className='focus-area' aria-hidden='true'></span>
                 </form>
                 </div>
                  <input
