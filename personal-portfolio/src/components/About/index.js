@@ -1,48 +1,82 @@
+import { useState } from 'react'
 import './index.scss'
 const logo = './images/logo-s.png'
 
-const Contact = () => {
-     const handleClick = (e) => {
+
+export default function Contact() {
+    const [email, setEmail] = useState('');
+    const [inquiry, setInquiry] = useState('');
+    const [name, setName] = useState('');
+    const [subject, setSubject] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const submitForm = async (e) => {
         e.preventDefault();
-        alert("Button Clicked!");
-    };
+        setIsSubmitting(true);
+
+        try {
+            await new Promise((resolve) => setTimeout(resolve, 1500));
+            alert('Submitted email: ${email}');
+            setEmail('');
+            setInquiry('');
+            setName('');
+            setSubject('');
+        } catch (error) {
+            console.error("Submission failed", error);
+        } finally {
+            setIsSubmitting(false);
+            console.log("Form has been submitted succesfully");
+        }
+    }; 
 
     return (
         <section className="contact">
             <div className="form">
+                <form className="name">
+                    <textarea
+                        placeholder="Name"
+                        className="name-area"
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                        disabled={isSubmitting}
+                    >
+                    </textarea>
+                </form>
                 <form className="email">
-                    <label>
-                        Email:
-                            <textArea 
-                            type="email" 
-                            placeholder='you@email.com'
-                            className="email-area"
-                            />
-                    </label>
-                    <input 
-                    type="submit" 
-                    value="Submit"
-                    className="email-btn"
+                    <textarea 
+                        inputMode="email"
+                        placeholder='Email'
+                        className="email-area"
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        disabled={isSubmitting}
                     />
                 </form>
-                <form className="inquiry">
-                    <label>
-                        Inquiry: 
-                            <textarea 
-                            type="text" 
-                            className="inquiry-area"
-                            placeholder="Write about your inquiry!"
-                            />
-                    </label>
+                <form className="subject">
                     <input
-                    className="inquiry-submit" 
+                        placeholder="Subject"
+                        className="subject-area"
+                        onChange={(e) => setSubject(e.target.value)}
+                        required
+                        disabled={isSubmitting}>
+                    </input>
+                </form>
+                <form className="inquiry">
+                    <textarea 
+                        className="inquiry-area"
+                        placeholder="Write about your inquiry!"
+                        onChange={(e) => setInquiry(e.target.value)}
+                        required
+                        disabled={isSubmitting}
+                    />
+                    <input
+                    className="form-submit" 
                     type="submit" 
-                    value="Submit"/>
+                    value="Submit"
+                    />
                 </form>
             </div>
             <div className="content"></div>
         </section>
     )
 }
-
-export default Contact

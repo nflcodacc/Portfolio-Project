@@ -15,12 +15,12 @@
 }
 
 .contact {
-    width: 40%;
-    max-width: 600px;
+    width: 50%;
+    max-width: 800px;
     min-height: 100vh;
     margin-left: 60px;
 
-    background: white;
+    background: #FFE3B3;
     box-sizing: border-box;
     animation: pageTransition 0.9s ease-in-out;
 
@@ -29,50 +29,74 @@
         flex-direction: column;
         width: 100%;
         margin: 0 auto;
-        max-width: 400px;
+        max-width: 800px;
         box-sizing: border-box;
 
-        .email,
-        .inquiry {
+        .inquiry,
+        .subject {
             width: 100%;
             max-width: 400px;
             padding: 12px;
             box-sizing: border-box;
         }
 
+        .email-area,
+        .name-area {
+            resize: none;
+        }
+
         .email {
             .email-area {
-                width: 100%;
+                width: 40%;
                 box-sizing: border-box;
+                margin-left: 188px;
+                font-size: 25px;
             }
+        }
 
-            .email-btn {
+        .name {
+            .name-area {
+                width: 40%;
+                box-sizing: border-box;
+                margin-left: 188px;
+                font-size: 25px;
+            }
+        }
+
+        .subject {
+            .subject-area {
+                box-sizing: border-box;
+                resize: vertical;
+
                 width: 100%;
-                font-size: 18px;
-            }
-
-            label {
-                display: block;
-                font-size: 18px;
+                height: 75px;
+                box-sizing: border-box;
+                font-size: 25px;
             }
         }
 
         .inquiry {
             .inquiry-area {
                 width: 100%;
-                height: 300px;
+                height: 200px;
                 box-sizing: border-box;
                 resize: vertical;
+
+                font-size: 25px;
+                color: #000000;
             }
 
-            .inquiry-submit {
-                width: 100%;
+            .form-submit {
+                width: 50%;
                 font-size: 18px;
-            }
+                margin-left: 188px;
+                padding: 8px;
+                background-color: transparent;
+                border: 1px solid #000000;
 
-            label {
-                display: block;
-                font-size: 18px;
+                &:hover {
+                    background-color: #FFFF05;
+                }
             }
         }
     }
