@@ -16,7 +16,7 @@ const Sidebar = () => {
     <div className='nav-bar'>
         <Link className='logo' to='/'>
         <img src={LogoS} alt="Logo" />
-        <img className="sub-logo" src={LogoSubtitle} alt="Logo2" />
+        <img className="sub-logo" src={LogoSubtitle} alt="Logo2"/>
         </Link>
         <nav>
             <NavLink 
