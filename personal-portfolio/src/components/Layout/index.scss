@@ -1,14 +1,27 @@
  .container {
     width: 100%;
     will-change: contents;
-    height: 90%;
-    min-height: 566px;
+    height: 100%;
+    min-height: 95vh;
     position: absolute;
     opacity: 0;
-    top: 5%;
+    top: 5vh;
     margin: 0 auto;
     z-index: 1;
     transform-style: preserve-3d;
     animation: fadeIn 1s forwards;
     animation-delay: 1s;
  }
+
+ .layout {
+    position: relative;
+    min-height: 100vh;
+ }
+
+ @media (max-width: 960px) {
+    .container {
+        top: 0;
+        height: calc(100vh - 60px);
+        min-height: 0;
+    }
+}

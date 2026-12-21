@@ -15,7 +15,7 @@
 }
 
 .contact {
-    width: 45%;
+    width: 45vw;
     max-width: 800px;
     min-height: 100vh;
     margin-left: 50px;
@@ -23,6 +23,19 @@
     background: #948342;
     box-sizing: border-box;
     animation: pageTransition 0.9s ease-in-out;
+
+    .right-page {
+        text-align: center;
+        font-size: 50px;
+
+        position: absolute;
+        left: 1;
+        right: 0;
+        min-width: calc(55vw - 50px);
+        height: 100vh;
+        border: 1px solid #000;
+        
+    }
 
     .form {
         @include centerElement;
@@ -49,7 +62,7 @@
         .subject-area,
         .inquiry-area
         {
-            font-family: coolvetica;
+            font-family: 'Coolvetica';
             background-color: #a43108;
             color: #fff;
         }
@@ -93,7 +106,7 @@
         
         .text-container {
             color: #ebd48f;
-            font-size: 25px;
+            font-size: 20px;
         }
 
         .row-container {
@@ -180,6 +193,28 @@
                 background-color: #a43108;
                 color: #ebd48f;
             }
+        }
+    }
+}
+
+@media (max-width: 960px) {
+    .contact {
+        position: absolute;
+        top: 1;
+        display:flex;
+        flex-direction: column;
+        margin: 0;
+        min-width: 100%;
+
+        .right-page {
+            position: absolute;
+            margin-left: 0;
+            min-height: 100vh;
+            width: 100%;
+            bottom: 1;
+            left: 1;
+            top: 1;
+            margin-top: calc(100vh + 60px);
         }
     }
 }

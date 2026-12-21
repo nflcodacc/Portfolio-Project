@@ -1,12 +1,13 @@
 .home-page {
-    
+    max-height: 100px;
+
     .text-zone {
         position: absolute;
         left: 10%;
         top: 50%;
         transform: translateY(-50%);
         width: 40%;
-        min-height: 90%;
+        min-height: 100%;
     }
 
     h1 {
@@ -60,5 +61,19 @@
             background-color: #ebd48f;
             color: #cf6811;
         }
+    }
+}
+
+@media (max-width: 960px) {
+    .home-page {
+    position: absolute;
+    top:0;
+    bottom: 0;
+    min-height: calc(100vh + 60px);
+    height: auto;
+
+    .contact-link {
+        margin-bottom: 80px;
+    }
     }
 }

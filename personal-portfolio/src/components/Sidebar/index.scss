@@ -1,11 +1,12 @@
 .nav-bar {
     background: #a43107;;
     width: 50px;
-    height: 100%;
+    height: auto;
     position: absolute;
     top: 0;
+    bottom: 0;
     z-index: 3;
-    min-height: 500px;
+    min-height: 100vh;
 
     .logo {
         display:block;
@@ -94,6 +95,7 @@
 }
 @media (max-width: 960px) {
         .nav-bar {
+            position: fixed;
             display:flex;
             flex-direction: row;
             align-items: center;

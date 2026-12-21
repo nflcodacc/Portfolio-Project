@@ -31,6 +31,9 @@ export default function Contact() {
 
     return (        
         <section className="contact">
+            <div className="right-page">
+                Hello World!
+            </div>
             <div className="form">
                 <div className="text-container">
                     <h1 className='title'>Contact Me!</h1>
