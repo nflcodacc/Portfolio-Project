@@ -3,14 +3,26 @@
   align-items: center;
 };
 
-@keyframes pageTransition {
+@keyframes fade-left {
     from {
         opacity: 0.2;
-        transform: translateX(-1000px);
+        transform: translateX(-100vw);
     }
     to {
         opacity: 1;
         transform: translateX(0%); 
+    }
+}
+
+@keyframes fade-right {
+    from {
+        opacity: 0.0;
+        transform: translateX(100vw);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0%);
     }
 }
 
@@ -22,19 +34,21 @@
 
     background: #948342;
     box-sizing: border-box;
-    animation: pageTransition 0.9s ease-in-out;
+    animation: fade-left 0.9s ease-in-out;
 
-    .right-page {
-        text-align: center;
-        font-size: 50px;
-
-        position: absolute;
-        left: 1;
-        right: 0;
-        min-width: calc(55vw - 50px);
-        height: 100vh;
+    .text-container {
+        display: flex;
+        justify-content: center;
+        color: #ebd48f;
         border: 1px solid #000;
-        
+
+        .text-allignment {
+            display: flex;
+            flex-direction: column;
+            width: 75%;
+            height: 30%;
+            border: 1px solid #fff;
+        }
     }
 
     .form {
@@ -102,11 +116,6 @@
 
         textarea:focus::placeholder {
             opacity: 0;
-        }
-        
-        .text-container {
-            color: #ebd48f;
-            font-size: 20px;
         }
 
         .row-container {
@@ -188,6 +197,7 @@
             border: 1px solid #a43108;
             margin-left: 55%;
             margin-top: 7px;
+            margin-bottom: 20px;
 
             &:hover {
                 background-color: #a43108;
@@ -197,6 +207,21 @@
     }
 }
 
+.right-page {
+        background: black;
+
+        position: absolute;
+        right: 0;
+        top:0;
+        bottom: 0;
+        min-width: calc(55vw - 50px);
+        min-height: 100vh;
+        height: auto;
+        border: 1px solid #000;
+        animation: fade-right 6s forwards;
+
+    }
+
 @media (max-width: 960px) {
     .contact {
         position: absolute;
@@ -205,8 +230,9 @@
         flex-direction: column;
         margin: 0;
         min-width: 100%;
+    }
 
-        .right-page {
+     .right-page {
             position: absolute;
             margin-left: 0;
             min-height: 100vh;
@@ -216,5 +242,4 @@
             top: 1;
             margin-top: calc(100vh + 60px);
         }
-    }
 }
