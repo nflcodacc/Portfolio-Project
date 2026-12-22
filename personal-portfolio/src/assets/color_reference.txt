@@ -1,0 +1,11 @@
+Mud Brown: #5c5011
+Corn Harvest: #8a7424
+Muddy: #a43108
+Cinnamon: #cf6811 
+Old study: #421A05
+Ripe Banana: #d59f3f
+Nectar Jackpot: #ebd48f
+
+
+Canvas: Old study: #421A05
+Sidebar: 

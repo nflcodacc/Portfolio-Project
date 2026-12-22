@@ -35,14 +35,14 @@ export default function Contact() {
 
             </section>
         <section className="contact">
-            <div className="text-container">
-                <div className='text-allignment'>
-                    <h1 className='title'>Contact Me!</h1>
-                    <p className='text'>Curious? If you have any questions or want to start a conversation, don't hesitate to fill the form below! I'm also open to project invitations and new business opportunities.</p>
-                </div>
-            </div>
+            
             <div className="form">
-                <div className="row-container">
+                <div className='text-allignment'>
+                <h1 className='title'>Contact Me!</h1>
+                <p className='text'>Curious? If you have any questions or want to start a conversation, don't hesitate to fill the form below! I'm also open to project invitations and new business opportunities.</p>
+            </div>
+            
+            <div className="row-container">
                 <form className="name">
                     <textarea
                         placeholder="Name"

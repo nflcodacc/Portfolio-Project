@@ -5,7 +5,8 @@ import LogoSubtitle from '../../assets/images/logo_sub.png'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {faHome, 
         faUser,
-        faEnvelope
+        faEnvelope,
+        faEye
         } from "@fortawesome/free-solid-svg-icons"
 import './index.scss'
 
@@ -44,6 +45,13 @@ const Sidebar = () => {
             to="/Contact"
             onClick={() => setShowNav(false)}>
                 <FontAwesomeIcon icon={faEnvelope} color="#ebd48f"/>
+            </NavLink>
+
+            <NavLink
+                className="work"
+                to="/Work"
+                onClick={() => setShowNav(false)}>
+                    <FontAwesomeIcon icon={faEye} color="#ebd48f"/>
             </NavLink>
         </nav>
     </div>

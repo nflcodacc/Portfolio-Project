@@ -1,5 +1,5 @@
 .nav-bar {
-    background: #a43107;;
+    background: #421a05;;
     width: 50px;
     height: auto;
     position: absolute;
@@ -87,6 +87,12 @@
         a.mail{
             &:after {
                 content: 'MAIL'
+            }
+        }
+
+        a.work{
+            &:after {
+                content: 'WORK'
             }
         }
     }
