@@ -1,5 +1,5 @@
 .home-page {
-    max-height: 100px;
+    display: flex;
 
     .text-zone {
         position: absolute;
@@ -9,7 +9,7 @@
         width: 40%;
         min-height: 100%;
     }
-
+    
     h1 {
          color: #F8F1E7;
          font-size: 48px;
@@ -64,6 +64,64 @@
         }
     }
 }
+
+.page-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+
+    min-width: 50vw;
+    height: 100vh;
+
+    position: absolute;
+    margin-right: -15vw;
+    margin-top: 10vh;
+    right: 0;
+    z-index: 2;
+
+    .about-page,
+    .mail-page,
+    .portfolio-page{
+        position: absolute;
+        display: block;
+        font-size: 34px;
+        height: 100vh;
+        width: 280px;
+
+        border-radius: 8px;
+        transition: rotate 0.5s ease;
+        transform-origin: bottom left;
+    }
+
+    .portfolio-page {
+        background: #ebd48f;
+        rotate: -10deg;
+
+        &:hover {
+            rotate: -15deg;
+        }
+    }
+
+    .mail-page{
+        background: #fff;
+        rotate: -20deg;
+
+        &:hover {
+            rotate: -25deg;
+        }
+    }
+
+    .about-page{
+        background: #000;
+        rotate: -30deg;
+
+        &:hover {
+            rotate: -35deg;
+        }
+    }
+    }
 
 @media (max-width: 960px) {
     .home-page {
