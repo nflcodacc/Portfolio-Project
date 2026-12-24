@@ -54,6 +54,7 @@
         .subject-area
         {
             resize: none;
+            height: 46px;
         }
 
         .name-area,
@@ -63,6 +64,8 @@
         {
             font-family: 'Coolvetica';
             background-color: #a43108;
+            padding: 10px 8px;
+            font-size: 16px;
             color: #fff;
         }
 
@@ -91,15 +94,18 @@
             }
         }
         
-        textarea:focus {
+        textarea:focus,
+        input:focus {
             outline: none;
         }
 
-        textarea::placeholder {
+        textarea::placeholder,
+        input::placeholder {
             transition: opacity 250ms ease;
         }
 
-        textarea:focus::placeholder {
+        textarea:focus::placeholder,
+        input:focus::placeholder {
             opacity: 0;
         }
 
@@ -146,6 +152,12 @@
                 width: 100%;
                 min-width: 0;
                 margin-left: 3px;
+                padding-top: -12px;
+
+                .email-area:user-invalid + .focus-area {
+                background: #ff4d4d; 
+                transform: scaleX(1); 
+        }
 
                 .email-area {
                     display: block;
@@ -180,6 +192,7 @@
                 display:flex;
                 height: auto;
                 min-height: 100px;
+                
                 width: 100%;
                 min-width: 0;
                 margin-top: 5px;
@@ -191,6 +204,7 @@
                     max-width: 100%;
                     box-sizing: border-box;
                     resize:vertical;
+                    max-height: 250px;
                 }
             }   
         }

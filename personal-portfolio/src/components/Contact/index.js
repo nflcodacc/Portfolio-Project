@@ -54,7 +54,9 @@ export default function Contact() {
                     <span className='focus-area' aria-hidden='true'></span>
                 </form>
                 <form className="email">
-                    <textarea 
+                    <input
+                        inputMode='email' 
+                        type='email'
                         placeholder='Email'
                         className="email-area"
                         onChange={(e) => setEmail(e.target.value)}

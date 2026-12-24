@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import './index.scss';
 
 function CardAnimation({ num, text, to, angle = '-8deg' }) {
@@ -23,6 +24,14 @@ export default function Home() {
     { id: 3, num: '3', text: 'About Me!', to: '/About' },
   ];
 
+  const [hasHovered, setHasHovered] = useState(false);
+
+  function handleHover(e) {
+    if(e.target === e.currentTarget) {
+        setHasHovered(true);
+        }
+    }
+
   return (
     <main>
       <header className="container home-page">
@@ -40,7 +49,11 @@ export default function Home() {
         </article>
       </header>
 
-      <section className='page-container' aria-label="Page-Links">
+      <section 
+      onMouseEnter={handleHover}
+      className={`page-container ${hasHovered ? 'has-hovered' : 'has-not-hovered'}`}
+      aria-label="Page-Links"
+      >
         <div className='page-background'></div>
         <div className="cards-section" >
         {cards.map((card) => (
