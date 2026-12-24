@@ -69,10 +69,27 @@ body {
     }
 }
 
+.page-background {
+    position: absolute;
+    right: 0;
+    top: 0;
+    min-width: 50vw;
+    min-height: 100vh;
+    width:  auto;
+    height: auto;
+
+    background-image: 
+    linear-gradient(to right, #333 1px, transparent 1px),
+    linear-gradient(to bottom, #333 1px, transparent 1px);
+    background-size: 32px 32px;
+
+    -webkit-mask-image: linear-gradient(to left, blue 20%, transparent 100%);
+    mask-image: linear-gradient(to left, black 20%, transparent 100%);
+}
+
 .page-container {
     min-width: 50vw;
     height: 100vh;
-    border: 1px solid #fff;
     position: absolute;
     right: 0;
     top: 0;
@@ -98,6 +115,7 @@ body {
             margin-top: 20vh;
 
             .card-num {
+                font-family: "Coolvetica";
                 display: block;
                 font-size: 36px;
                 color: #ebd48f;
@@ -111,7 +129,8 @@ body {
                 padding-left: 16px;
                 writing-mode: vertical-lr;
                 text-orientation: upright;
-                font-size: 36px;
+                font-family: "Coolvetica";
+                font-size: 28px;
                 color: #ebd48f;
 
                 line-height: 1;

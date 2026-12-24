@@ -41,6 +41,7 @@ export default function Home() {
       </header>
 
       <section className='page-container' aria-label="Page-Links">
+        <div className='page-background'></div>
         <div className="cards-section" >
         {cards.map((card) => (
           <CardAnimation
