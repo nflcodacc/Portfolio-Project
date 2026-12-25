@@ -47,6 +47,7 @@ export default function Home() {
             Say Hello
           </Link>
         </article>
+      <div className='page-background'></div>
       </header>
 
       <section 
@@ -54,7 +55,7 @@ export default function Home() {
       className={`page-container ${hasHovered ? 'has-hovered' : 'has-not-hovered'}`}
       aria-label="Page-Links"
       >
-        <div className='page-background'></div>
+        
         <div className="cards-section" >
         {cards.map((card) => (
           <CardAnimation
