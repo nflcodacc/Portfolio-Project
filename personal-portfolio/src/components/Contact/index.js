@@ -4,30 +4,30 @@ const logo = './images/logo-s.png'
 
 
 export default function Contact() {
-    const [email, setEmail] = useState('');
-    const [inquiry, setInquiry] = useState('');
-    const [name, setName] = useState('');
-    const [subject, setSubject] = useState('');
+    const [submit, setSubmit] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [result, setResult] = useState("");
 
-    const submitForm = async (e) => {
-        e.preventDefault();
-        setIsSubmitting(true);
+    const onSubmit = async (event) => {
+    event.preventDefault();
+    setResult("Sending....");
+    const formData = new FormData(event.target);
+    formData.append("access_key", "269e3e7e-8ca9-451e-a83e-0e6d18f58a8c");
 
-        try {
-            await new Promise((resolve) => setTimeout(resolve, 1500));
-            alert('Submitted email: ${email}');
-            setEmail('');
-            setInquiry('');
-            setName('');
-            setSubject('');
-        } catch (error) {
-            console.error("Submission failed", error);
-        } finally {
-            setIsSubmitting(false);
-            console.log("Form has been submitted succesfully");
-        }
-    }; 
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      setResult("Form Submitted Successfully");
+      setSubmit(true);
+      event.target.reset();
+    } else {
+      setResult("Error");
+    }
+  };
 
     return (
         <main>
@@ -35,68 +35,74 @@ export default function Contact() {
 
             </section>
         <section className="contact">
-            
-            <div className="form">
-                <div className='text-allignment'>
-                <h1 className='title'>Contact Me!</h1>
-                <p className='text'>Curious? If you have any questions or want to start a conversation, don't hesitate to fill the form below! I'm also open to project invitations and new business opportunities.</p>
-            </div>
-            
-            <div className="row-container">
-                <form className="name">
-                    <textarea
-                        placeholder="Name"
-                        className="name-area"
-                        onChange={(e) => setName(e.target.value)}
-                        required
-                        disabled={isSubmitting}
-                    />
-                    <span className='focus-area' aria-hidden='true'></span>
-                </form>
-                <form className="email">
-                    <input
-                        inputMode='email' 
-                        type='email'
-                        placeholder='Email'
-                        className="email-area"
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                        disabled={isSubmitting}
-                    />
-                    <span className='focus-area' aria-hidden='true'></span>
-                </form>
+                <form onSubmit={onSubmit}>
+                    <div className="form">
+                    <div className='text-allignment'>
+                    <h1 className='title'>Contact Me!</h1>
+                    <p className='text'>Curious? If you have any questions or want to start a conversation, don't hesitate to fill the form below! I'm also open to project invitations and new business opportunities.</p>
                 </div>
-                <div className="column-container">
-                <form className="subject">
-                    <textarea
-                        placeholder="Subject"
-                        className="subject-area"
-                        onChange={(e) => setSubject(e.target.value)}
-                        required
-                        disabled={isSubmitting}
-                    />
-                    <span className='focus-area' aria-hidden='true'></span>
-                </form>
-                <form className="inquiry">
-                    <textarea 
-                        className="inquiry-area"
-                        placeholder="Write about your inquiry!"
-                        onChange={(e) => setInquiry(e.target.value)}
-                        required
-                        disabled={isSubmitting}
-                    />
-                    <span className='focus-area' aria-hidden='true'></span>
-                </form>
-                </div>
-                 <input
-                    className="form-submit" 
-                    type="submit" 
-                    value="Submit"
-                    onClick={submitForm}
-                    />
-                </div>
-            <div className="content"></div>
-        </section>
+                    <div className="row-container">
+                        <div className="name">
+                            <textarea
+                                name='Name'
+                                placeholder="Name"
+                                className="name-area"
+                                required
+                                disabled={isSubmitting}
+                            />
+                            <span className='focus-area' aria-hidden='true'></span>
+                        </div>
+                        <div className="email">
+                            <input
+                                name='Email'
+                                inputMode='email' 
+                                type='email'
+                                placeholder='Email'
+                                className="email-area"
+                                required
+                                disabled={isSubmitting}
+                            />
+                            <span className='focus-area' aria-hidden='true'></span>
+                        </div>
+                        </div>
+                        <div className="column-container">
+                        <div className="subject">
+                            <textarea
+                                name='Subject'
+                                placeholder="Subject"
+                                className="subject-area"
+                                required
+                                disabled={isSubmitting}
+                            />
+                            <span className='focus-area' aria-hidden='true'></span>
+                        </div>
+                        <div className="inquiry">
+                            <textarea 
+                                name='Inquiry'
+                                className="inquiry-area"
+                                placeholder="Write about your inquiry!"
+                                required
+                                disabled={isSubmitting}
+                            />
+                            <span className='focus-area' aria-hidden='true'></span>
+                        </div>
+                        </div>
+                        <input
+                            className="form-submit" 
+                            type="submit" 
+                            value="Submit"
+                            />
+                        </div>
+                    </form> 
+
+                    {submit &&
+                    <div className='thanks-background'>
+                        <div className="thanks">
+                            <h1>Thanks for Sumbitting!</h1>
+                            <p>Really glad I could work with you, see you later :p // this is temporary btw</p>
+                        </div>
+                    </div> }
+            </section>
         </main>
     )
 }

@@ -2,6 +2,36 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import './index.scss';
 
+    function CardAnimation({ num, text, to, onClick, angle = '-8deg' }) {
+      const [hasClicked, setHasClicked] = useState(false);
+      const [isMobile, setIsMobile] = useState();
+      const isMaxWidth = window.matchMedia('(max-width: 960px)').matches;
+
+      const handleClick = (e) => {
+      if(isMaxWidth && !hasClicked) {
+        e.preventDefault();
+        setHasClicked(true);
+        
+        setTimeout(() => {
+          setHasClicked(false);
+        }, 5000);
+      }
+    }
+
+  return (
+    <Link to={to} className={`card  ${hasClicked ? 'has-clicked' : 'has-not-clicked'}`} onClick={handleClick} style={{ '--rotate-angle': angle }}>
+      <span className="card-num">{num}</span>
+      <p className="card-text">
+        {text.split('').map((char, index) => (
+          <span key={index} style={{ '--i': index }}>
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        ))}
+      </p>
+    </Link>
+  );
+}
+
 export default function Home() {
   const cards = [
     { id: 1, num: '1', text: 'See My Work!', to: '/Work' },
@@ -10,10 +40,8 @@ export default function Home() {
   ];
 
   const [hasHovered, setHasHovered] = useState(false);
-  const [hasClicked, setHasClicked] = useState(false);
   const [isMobile, setIsMobile] = useState();
   const isMaxWidth = window.matchMedia('(max-width: 960px)').matches;
-
   
   function handleHover(e) {
     if(e.target === e.currentTarget) {
@@ -30,31 +58,6 @@ export default function Home() {
         setIsMobile(false);
       }
     }
-    
-    const handleClick = (e) => {
-      if(isMaxWidth && !hasClicked) {
-        e.preventDefault();
-        setHasClicked(true);
-        setTimeout(() => {
-          setHasClicked(false);
-        }, 5000);
-      }
-    }
-
-    function CardAnimation({ num, text, to, onClick, angle = '-8deg' }) {
-  return (
-    <Link to={to} className="card" onClick={handleClick} style={{ '--rotate-angle': angle }}>
-      <span className="card-num">{num}</span>
-      <p className="card-text">
-        {text.split('').map((char, index) => (
-          <span key={index} style={{ '--i': index }}>
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        ))}
-      </p>
-    </Link>
-  );
-}
 
   return (
     <main>
@@ -76,14 +79,13 @@ export default function Home() {
 
       <section 
       onMouseEnter={handleHover}
-      
+      aria-label="Page-Links"
       className={
         `page-container 
         ${hasHovered ? 'has-hovered' : 'has-not-hovered'}
-        ${hasClicked ? 'has-clicked' : 'has-not-clicked'}
         ${isMaxWidth ? 'is-mobile' : 'is-not-mobile'}`
         }
-      aria-label="Page-Links"
+      
       >
         
         <div className="cards-section" >
