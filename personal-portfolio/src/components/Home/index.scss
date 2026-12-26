@@ -91,6 +91,20 @@ body {
     
 }
 
+.screen-overlay {
+    position: fixed;
+    pointer-events: none;
+    inset: 0;
+    z-index: 1000;
+
+    clip-path: circle(0px at var(--x) var(--y));
+    transition: clip-path 0.9s ease;
+   &.active {
+        clip-path: circle(250vmax at var(--x) var(--y));
+        pointer-events: auto;
+    }
+}
+ 
 .page-container {
     overflow: clip;
     min-width: 30vw;

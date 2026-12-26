@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { Link, Navigate } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './index.scss';
 
-    function CardAnimation({ num, text, to, onClick, angle = '-8deg' }) {
+    function CardAnimation({ num, text, to, onClick, color}) {
       const [hasClicked, setHasClicked] = useState(false);
       const [isMobile, setIsMobile] = useState();
       const isMaxWidth = window.matchMedia('(max-width: 960px)').matches;
@@ -18,8 +19,13 @@ import './index.scss';
       }
     }
 
+    
+
   return (
-    <Link to={to} className={`card  ${hasClicked ? 'has-clicked' : 'has-not-clicked'}`} onClick={handleClick} style={{ '--rotate-angle': angle }}>
+    <Link to={to} 
+    className={`card  ${hasClicked ? 'has-clicked' : 'has-not-clicked'}`} 
+    onClick={(event) => onClick(event, { to, color })}
+    >
       <span className="card-num">{num}</span>
       <p className="card-text">
         {text.split('').map((char, index) => (
@@ -34,15 +40,57 @@ import './index.scss';
 
 export default function Home() {
   const cards = [
-    { id: 1, num: '1', text: 'See My Work!', to: '/Work' },
-    { id: 2, num: '2', text: 'Have a Chat?', to: '/Contact'},
-    { id: 3, num: '3', text: 'About Me!', to: '/About'},
+    { id: 1, num: '1', text: 'See My Work!', to: '/Work', color: '#421A05'},
+    { id: 2, num: '2', text: 'Have a Chat?', to: '/Contact', color: '#a43108'},
+    { id: 3, num: '3', text: 'About Me!', to: '/About', color: '#8a7424'},
   ];
 
   const [hasHovered, setHasHovered] = useState(false);
   const [isMobile, setIsMobile] = useState();
   const isMaxWidth = window.matchMedia('(max-width: 960px)').matches;
+  const [transition, setTransition] = useState({
+    active: false,
+    color: '',
+    content: '',
+    x: '90vw',
+    y:'100vh'
+  });
   
+  
+  const navigate = useNavigate();
+  const overlayRef = useRef(null);
+  
+  const handleCardClick = (e, card) => {
+    e.preventDefault();
+    const rect = e.currentTarget.getBoundingClientRect();
+    const getCurrX = e.clientX || rect.left + rect.width / 2;
+    const getCurrY = e.clientY || rect.top + rect.height /2;
+  
+     if (overlayRef.current) 
+    {
+    overlayRef.current.style.setProperty('--x', `${getCurrX}px`);
+    overlayRef.current.style.setProperty('--y', `${getCurrY}px`);
+    }
+
+    setTransition({
+        active: false,
+        color: card.color,
+        label: card.text,
+        x: `${getCurrX}px`,
+        y: `${getCurrY}px`,
+      });
+    requestAnimationFrame(() => {
+      setTransition({
+      active: true,
+      color: card.color,
+    });
+  });
+
+    setTimeout(() => {
+      navigate(card.to);
+    }, 1400
+  );
+  }
   function handleHover(e) {
     if(e.target === e.currentTarget) {
         setHasHovered(true);
@@ -61,6 +109,14 @@ export default function Home() {
 
   return (
     <main>
+      <div 
+      ref={overlayRef}
+      className={`screen-overlay ${transition.active ? 'active' : ''}`}
+      style={{
+        backgroundColor: transition.color,
+      }}
+      >
+      </div>
       <header className="container home-page">
         <article className="text-zone">
           <h1>
@@ -76,7 +132,7 @@ export default function Home() {
         </article>
       <div className='page-background'></div>
       </header>
-
+      
       <section 
       onMouseEnter={handleHover}
       aria-label="Page-Links"
@@ -85,12 +141,12 @@ export default function Home() {
         ${hasHovered ? 'has-hovered' : 'has-not-hovered'}
         ${isMaxWidth ? 'is-mobile' : 'is-not-mobile'}`
         }
-      
       >
-        
         <div className="cards-section" >
         {cards.map((card) => (
           <CardAnimation
+            onClick={handleCardClick}
+            color={card.color}
             key={card.id}
             text={card.text}
             num={card.num}

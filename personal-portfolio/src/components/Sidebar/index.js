@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 import { useState } from 'react'
-import LogoS from '../../assets/images/logo-s.png'
-import LogoSubtitle from '../../assets/images/logo_sub.png'
+import LogoL from '../../assets/images/logo_LL.png'
+import LogoSubtitle from '../../assets/images/logo_subL.png'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import {faHome, 
         faUser,
@@ -16,7 +16,7 @@ const Sidebar = () => {
     return (
     <div className='nav-bar'>
         <Link className='logo' to='/home'>
-        <img src={LogoS} alt="Logo" />
+        <img src={LogoL} alt="Logo" />
         <img className="sub-logo" src={LogoSubtitle} alt="Logo2"/>
         </Link>
         <nav>

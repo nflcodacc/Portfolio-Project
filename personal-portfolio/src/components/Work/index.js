@@ -5,7 +5,6 @@ const Work = () => {
         <main>
             <section>
                 <h1></h1>
-                <p1></p1>
             </section>
             <div className="project-container">
                 <div className="project-1">

@@ -10,16 +10,17 @@
 
     .logo {
         display:block;
-        padding: 6px 0;
+        padding: 4px 0;
 
     img {
         display: block;
         margin: 8px auto;
-        width: 20px;
+        width: 28px;
         height: auto;
 
         &.sub-logo {
             width: 45px;
+            margin-top: -12px;
         }
       }
     }
@@ -144,24 +145,3 @@
             }
         }
 }
-
-        
-/* {
-  .sidebar {
-    flex: 1 0 100%;
-    flex-direction: row;
-    flex-wrap: nowrap;
-  }
-
-  .sidebar-box {
-    flex: 1 2 0;
-    min-width: 30px;
-    box-sizing: border-box;
-  }
-
-  .content {
-    flex: 1 0 100%;
-    flex-direction: column;
-  }
-}
- */

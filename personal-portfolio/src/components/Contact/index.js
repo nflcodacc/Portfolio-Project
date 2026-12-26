@@ -8,6 +8,7 @@ export default function Contact() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [result, setResult] = useState("");
 
+
     const onSubmit = async (event) => {
     event.preventDefault();
     setResult("Sending....");
@@ -95,14 +96,16 @@ export default function Contact() {
                         </div>
                     </form> 
 
-                    {submit &&
+                    
+            </section>
+            {submit &&
                     <div className='thanks-background'>
                         <div className="thanks">
                             <h1>Thanks for Sumbitting!</h1>
                             <p>Really glad I could work with you, see you later :p // this is temporary btw</p>
                         </div>
-                    </div> }
-            </section>
+                    </div> 
+                }
         </main>
     )
 }
