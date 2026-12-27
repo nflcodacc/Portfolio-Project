@@ -1,10 +1,14 @@
 import "./index.scss"
 import { useState } from "react"
 
+function Projects(id, name, title) {
+
+}
+
 const projectData = [
-    {id: '1', project: 'robotics', content: ''}
+    {id: '1', project: 'robotics', title: ''}
 ];
-export default function Work(scrollY) {
+export default function Work() {
 
     return (
         <main>

@@ -42,7 +42,7 @@ export default function Home() {
   const cards = [
     { id: 1, num: '1', text: 'See My Work!', to: '/Work', color: '#421A05'},
     { id: 2, num: '2', text: 'Have a Chat?', to: '/Contact', color: '#a43108'},
-    { id: 3, num: '3', text: 'About Me!', to: '/About', color: '#8a7424'},
+    { id: 3, num: '3', text: 'Blog', to: '/About', color: '#8a7424'},
   ];
 
   const [hasHovered, setHasHovered] = useState(false);
@@ -154,6 +154,21 @@ export default function Home() {
             />
         ))}
       </div>
+      </section>
+      <section className='about'>
+        <h1>Whats is the meaning of lorem ipsum dolor sit amet etc</h1>
+          <article>
+               <p>
+                  For Years
+                  <img src="idkbro">
+                  </img>
+              </p>
+              <p>
+                For Centuries
+                  <img src='trustmebro'>
+                  </img>
+              </p>
+            </article>
       </section>
     </main>
   );

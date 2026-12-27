@@ -2,6 +2,7 @@ body {
     overflow: clip;
 }
 
+
 .home-page {
     display: flex;
     margin-top: -20vh;
@@ -18,7 +19,7 @@ body {
     
     h1 {
          color: #F8F1E7;
-         font-size: 4rem;
+         font-size: 48px;
          margin: 0;
          font-family: 'Coolvetica';
          font-weight: 400;
@@ -225,6 +226,12 @@ body {
             }
         }
     }
+}
+
+.about {
+    opacity: 0;
+    visibility: hidden;
+    overflow:clip;
 }
 
 @media (max-width: 960px) {
