@@ -1,14 +1,27 @@
 import "./index.scss"
+import { useState } from "react"
 
-const Work = () => {
+const projectData = [
+    {id: '1', project: 'robotics', content: ''}
+];
+export default function Work(scrollY) {
+
     return (
         <main>
             <section>
-                <h1></h1>
+                <div className="heroPage">
+                    <h1 className='title'>
+                        View my projects
+                    </h1>
+                    <p>
+                        I like to make things because I like creating.
+                    </p>
+                </div>
+                
             </section>
             <div className="project-container">
                 <div className="project-1">
-
+                    
                 </div>
                 <div className="project-2">
 
@@ -22,4 +35,3 @@ const Work = () => {
     )
 }
 
-export default Work

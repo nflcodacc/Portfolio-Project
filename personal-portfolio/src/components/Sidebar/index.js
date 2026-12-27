@@ -12,12 +12,17 @@ import './index.scss'
 
 const Sidebar = () => {
     const [showNav, setShowNav] = useState(false);
+    const [showMenu, setShowMenu] = useState(false);
+
+    const openMenu = () => {
+        setShowMenu(true)
+    }
 
     return (
-    <div className='nav-bar'>
+    <div className='nav-bar'>Menu
         <Link className='logo' to='/home'>
-        <img src={LogoL} alt="Logo" />
-        <img className="sub-logo" src={LogoSubtitle} alt="Logo2"/>
+            <img src={LogoL} alt="Logo" />
+            <img className="sub-logo" src={LogoSubtitle} alt="Logo2"/>
         </Link>
         <nav>
             <NavLink 
