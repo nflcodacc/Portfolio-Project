@@ -4,7 +4,7 @@ const logo = './images/logo-s.png'
 
 
 export default function Contact() {
-    const [submit, setSubmit] = useState(true);
+    const [submit, setSubmit] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [result, setResult] = useState("");
 
@@ -31,7 +31,7 @@ export default function Contact() {
   };
 
     return (
-        <main>
+        <main className="contact-main">
             <section className='right-page'>
 
             </section>

@@ -26,7 +26,7 @@
     }
 }
 
-main {
+.contact-main {
     background-color: #a43108;
 }
 
@@ -252,10 +252,10 @@ main {
 .thanks-background {
     position: absolute;
     overflow: snap;
-    top:0;
+    bottom:0;
     right: 0;
 
-    min-width: calc(55vw - 50px);
+    min-width: 55vw;
     min-height: 100vh;
     animation: showMessage 9.5s forwards;
     background: #000;

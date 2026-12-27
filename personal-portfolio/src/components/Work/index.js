@@ -11,7 +11,7 @@ const projectData = [
 export default function Work() {
 
     return (
-        <main>
+        <main className='work-root'>
             <section>
                 <div className="heroPage">
                     <h1 className='title'>

@@ -2,12 +2,6 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useState, useRef, useEffect } from 'react'
 import LogoL from '../../assets/images/logo_LL.png'
 import LogoSubtitle from '../../assets/images/logo_subL.png'
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import {faHome, 
-        faUser,
-        faEnvelope,
-        faEye
-        } from "@fortawesome/free-solid-svg-icons"
 import './index.scss'
 
 function CardAnimation({ num, text, to, onClick, color}) {
@@ -48,7 +42,7 @@ export default function Sidebar() {
   const cards = [
     { id: 1, num: '1', text: 'See My Work!', to: '/Work', color: '#421A05'},
     { id: 2, num: '2', text: 'Have a Chat?', to: '/Contact', color: '#a43108'},
-    { id: 3, num: '3', text: 'Blog', to: '/About', color: '#8a7424'},
+    { id: 3, num: '3', text: 'Blog', to: '/Blog', color: '#8a7424'},
   ];
 
   const [hasHovered, setHasHovered] = useState(false);
@@ -94,7 +88,11 @@ export default function Sidebar() {
 
     setTimeout(() => {
       navigate(card.to);
-    }, 1400
+      setTransition((prev) => ({
+        ...prev,
+        active: false,
+      }));
+    }, 1600
   );
   }
   function handleHover(e) {
@@ -114,7 +112,7 @@ export default function Sidebar() {
     }
 
   return (
-    <main>
+    <main className="sidebar-main">
       <div 
       ref={overlayRef}
       className={`screen-overlay ${transition.active ? 'active' : ''}`}
@@ -123,7 +121,6 @@ export default function Sidebar() {
       }}
       >
       </div>
-      
       <section 
       onMouseEnter={handleHover}
       aria-label="Page-Links"
@@ -133,6 +130,11 @@ export default function Sidebar() {
         ${isMaxWidth ? 'is-mobile' : 'is-not-mobile'}`
         }
       >
+        <div className='Logo'>
+            <Link to='/home'>
+                <img className='logo' src={LogoL} alt='Logo'/>
+            </Link>
+        </div>
         <div className="cards-section" >
         {cards.map((card) => (
           <CardAnimation
