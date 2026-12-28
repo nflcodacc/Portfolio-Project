@@ -27,27 +27,6 @@ function useHover() {
     return [ref, hover];
 }
 
-const HandleClick = () => {
-    const [count, setCount] = useState(1);
-    const [hoverRef, isHover] = useHover();
-    const [OpenCards, setOpenCards] = useState(false);
-    
-    const counter = () => {
-        setCount((prevCount) => prevCount + 1);
-    }
-    
-    const isMenuOpen = count % 2 === 0;
-
-    const handleHoverCard = () => {
-        if(isMenuOpen && isHover) {
-            setOpenCards(true);
-        }
-        else {
-            setOpenCards(false);
-        }
-    }
-}
-
 function CardAnimation({ num, text, to, onClick, color}) {
       const [hasClicked, setHasClicked] = useState(false);
       const [isMobile, setIsMobile] = useState();
@@ -91,6 +70,17 @@ export default function Sidebar() {
   
   const navigate = useNavigate();
   const overlayRef = useRef(null);
+  
+    const [count, setCount] = useState(1);
+    const [hoverRef, isHover] = useHover();
+    
+    const counter = () => {
+        setCount((prevCount) => prevCount + 1);
+    };
+    
+    const isMenuOpen = count % 2 === 0;
+    const openCards = isMenuOpen && isHover;
+    
   
   const handleCardClick = (e, card) => {
     e.preventDefault();
@@ -140,39 +130,40 @@ export default function Sidebar() {
 
   return (
     <main className="sidebar-main">
-        <div className='Logo'>
-            <Link to='/home'>
-                <img className='logo' src={LogoL} alt='Logo'/>
-            </Link>
-        </div>
-      <div 
-      ref={overlayRef}
-      className={`screen-overlay ${transition.active ? 'active' : ''}`}
-      style={{
-        backgroundColor: transition.color,
-      }}
-      >
-      </div>
-      <section 
-      aria-label="Page-Links"
-      className={
-        `page-container 
-        ${isMaxWidth ? 'is-mobile' : 'is-not-mobile'}`
-        }
-      >
-        <div className="cards-section" >
-        {cards.map((card) => (
-          <CardAnimation
-            onClick={handleCardClick}
-            color={card.color}
-            key={card.id}
-            text={card.text}
-            num={card.num}
-            to={card.to}
-            />
-        ))}
-      </div>
-      </section>
+            <div className='Logo'  >
+                <img className='logo' src={LogoL} alt='Logo' onClick={counter}/>
+                <img className='sub-logo' src={LogoSubtitle} />
+            </div>
+            <div 
+                ref={overlayRef}
+                className={`screen-overlay ${transition.active ? 'active' : ''}`}
+                style={{
+                    backgroundColor: transition.color,
+                }}
+                >
+            </div>
+            <section 
+                aria-label="Page-Links"
+                ref={hoverRef}
+                className={
+                `page-container 
+                ${isMenuOpen ? 'has-hovered' : 'has-not-hovered' }
+                ${isMaxWidth ? 'is-mobile' : 'is-not-mobile'}`
+                }
+            >
+                    <div className={`cards-section ${openCards ? 'isOpen' : 'isClosed'}`} >
+                    {cards.map((card) => (
+                    <CardAnimation
+                        onClick={handleCardClick}
+                        color={card.color}
+                        key={card.id}
+                        text={card.text}
+                        num={card.num}
+                        to={card.to}
+                        />
+                    ))}
+                    </div> 
+            </section> 
     </main>
   ) }
 

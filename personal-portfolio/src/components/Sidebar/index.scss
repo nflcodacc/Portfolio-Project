@@ -17,6 +17,8 @@
     display: flex;
     position: absolute;
     border: 1px solid #f0f;
+    width: 50px;
+    height: 50px;
     z-index: 1000;
     top: 0;
     left: 0;
@@ -33,12 +35,13 @@
     max-height: 100vh;
 }
 
+
 .page-container {
     opacity: 1;
     visibility: visible;
     overflow: clip;
     min-width: 30vw;
-    border: 1px solid #fff;
+    border: 1px solid #000;
     min-height: 100vh;
     z-index: 3;
     position: absolute;
@@ -56,11 +59,11 @@
 
     &.has-not-hovered {
         .cards-section .card {
-            opacity: 0;
-            visibility: hidden;
+            opacity: 1;
+            visibility: visible;
 
-            transform:  translateX(24vw);
-            transition: transform 0.8s ease;
+            rotate: var(--intial-angle);
+            transition: rotate 0.9s ease;
         }
     }
 
@@ -69,6 +72,22 @@
         position: absolute;
         right: 0;
         z-index: 3;
+
+        &.isOpen {
+            pointer-events: auto;
+
+            .card {
+                rotate: var(--base-angle);
+                transition: rotate 0.9s ease;
+            }
+        }
+
+        &.isClosed {
+            .card {
+                rotate: var(--intial-angle);
+                transition: rotate 0.9s ease;
+            }
+        }
 
         .card {
             text-decoration: none;
