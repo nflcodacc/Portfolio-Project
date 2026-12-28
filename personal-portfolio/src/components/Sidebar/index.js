@@ -4,21 +4,54 @@ import LogoL from '../../assets/images/logo_LL.png'
 import LogoSubtitle from '../../assets/images/logo_subL.png'
 import './index.scss'
 
+function useHover() {
+        const [hover, hasHovered] = useState(true);
+        const ref = useRef(null);
+
+        useEffect(() => {
+            const node = ref.current;
+            if (!node) return;
+
+            const onEnter = () => hasHovered(true);
+            const onLeave = () => hasHovered(false);
+
+            node.addEventListener('mouseenter', onEnter);
+            node.addEventListener('mouseleave', onLeave);            
+            
+            return () => {
+            node.removeEventListener('mouseenter', onEnter);
+            node.removeEventListener('mouseleave', onLeave);
+        };
+    }, []);
+
+    return [ref, hover];
+}
+
+const HandleClick = () => {
+    const [count, setCount] = useState(1);
+    const [hoverRef, isHover] = useHover();
+    const [OpenCards, setOpenCards] = useState(false);
+    
+    const counter = () => {
+        setCount((prevCount) => prevCount + 1);
+    }
+    
+    const isMenuOpen = count % 2 === 0;
+
+    const handleHoverCard = () => {
+        if(isMenuOpen && isHover) {
+            setOpenCards(true);
+        }
+        else {
+            setOpenCards(false);
+        }
+    }
+}
+
 function CardAnimation({ num, text, to, onClick, color}) {
       const [hasClicked, setHasClicked] = useState(false);
       const [isMobile, setIsMobile] = useState();
       const isMaxWidth = window.matchMedia('(max-width: 960px)').matches;
-
-      const handleClick = (e) => {
-      if(isMaxWidth && !hasClicked) {
-        e.preventDefault();
-        setHasClicked(true);
-        
-        setTimeout(() => {
-          setHasClicked(false);
-        }, 5000);
-      }
-    }
 
   return (
     <Link to={to} 
@@ -45,7 +78,6 @@ export default function Sidebar() {
     { id: 3, num: '3', text: 'Blog', to: '/Blog', color: '#8a7424'},
   ];
 
-  const [hasHovered, setHasHovered] = useState(false);
   const [isMobile, setIsMobile] = useState();
   const isMaxWidth = window.matchMedia('(max-width: 960px)').matches;
   const [transition, setTransition] = useState({
@@ -95,11 +127,6 @@ export default function Sidebar() {
     }, 1600
   );
   }
-  function handleHover(e) {
-    if(e.target === e.currentTarget) {
-        setHasHovered(true);
-        }
-    }
 
     const handleWidth = (e) => {
       if (isMaxWidth) {
@@ -113,6 +140,11 @@ export default function Sidebar() {
 
   return (
     <main className="sidebar-main">
+        <div className='Logo'>
+            <Link to='/home'>
+                <img className='logo' src={LogoL} alt='Logo'/>
+            </Link>
+        </div>
       <div 
       ref={overlayRef}
       className={`screen-overlay ${transition.active ? 'active' : ''}`}
@@ -122,19 +154,12 @@ export default function Sidebar() {
       >
       </div>
       <section 
-      onMouseEnter={handleHover}
       aria-label="Page-Links"
       className={
         `page-container 
-        ${hasHovered ? 'has-hovered' : 'has-not-hovered'}
         ${isMaxWidth ? 'is-mobile' : 'is-not-mobile'}`
         }
       >
-        <div className='Logo'>
-            <Link to='/home'>
-                <img className='logo' src={LogoL} alt='Logo'/>
-            </Link>
-        </div>
         <div className="cards-section" >
         {cards.map((card) => (
           <CardAnimation

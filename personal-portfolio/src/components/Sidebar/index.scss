@@ -13,6 +13,19 @@
     }
 }
  
+.Logo {
+    display: flex;
+    position: absolute;
+    border: 1px solid #f0f;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+
+    .logo {
+        height: 50px;
+        width: 50px;
+    }
+}
 
 .sidebar-main {
     position: absolute;
@@ -50,20 +63,6 @@
             transition: transform 0.8s ease;
         }
     }
-
-    .Logo {
-    display: flex;
-    position: absolute;
-    border: 1px solid #f0f;
-    z-index: 1000;
-    top: 0;
-    right: 0;
-
-    .logo {
-        height: 50px;
-        width: 50px;
-    }
-}
 
     .cards-section {
         display: grid;
