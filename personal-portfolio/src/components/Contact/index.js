@@ -2,12 +2,19 @@ import { useState } from 'react'
 import './index.scss'
 const logo = './images/logo-s.png'
 
+function BlogComponent() {
+    
+    return (
+        <>
+            <p>This is going to be the blog section</p>
+        </>
+    );
+}
 
-export default function Contact() {
-    const [submit, setSubmit] = useState(false);
+function ContactComponent() {
+    const [submit, setSubmit] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [result, setResult] = useState("");
-
 
     const onSubmit = async (event) => {
     event.preventDefault();
@@ -31,11 +38,8 @@ export default function Contact() {
   };
 
     return (
-        <main className="contact-main">
-            <section className='right-page'>
-
-            </section>
-        <section className="contact">
+        <>
+            <section className="contact">
                 <form onSubmit={onSubmit}>
                     <div className="form">
                     <div className='text-allignment'>
@@ -106,6 +110,16 @@ export default function Contact() {
                         </div>
                     </div> 
                 }
-        </main>
+        </>
     )
+}
+
+export default function ContactSection() {
+
+    return (
+    <main className='consec'>
+        <ContactComponent />
+        <BlogComponent/>
+    </main>
+    );
 }

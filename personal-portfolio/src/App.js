@@ -3,8 +3,7 @@ import {Routes, Route} from 'react-router-dom'
 import ScrollToTop from './components/Misc/scrollToTop'
 import Layout from './components/Layout'
 import Home from './components/Home'
-import Contact from "./components/Contact"
-import Blog from "./components/Blog"
+import ContactSection from "./components/Contact"
 import Work from "./components/Work"
 
 function App() {
@@ -13,9 +12,8 @@ function App() {
   <Routes>
     
     <Route path="/" element={<Layout />}>
-      <Route path="Contact" element={<Contact />} />
+      <Route path="Contact" element={<ContactSection />} />
       <Route path="Home" element={<Home />} />
-      <Route path="Blog" element={<Blog />} />
       <Route path="Work" element={<Work />} />
     </Route>
   </Routes>

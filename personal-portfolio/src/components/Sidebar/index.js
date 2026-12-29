@@ -54,7 +54,7 @@ export default function Sidebar() {
   const cards = [
     { id: 1, num: '1', text: 'See My Work!', to: '/Work', color: '#421A05'},
     { id: 2, num: '2', text: 'Have a Chat?', to: '/Contact', color: '#a43108'},
-    { id: 3, num: '3', text: 'Blog', to: '/Blog', color: '#8a7424'},
+    { id: 3, num: '3', text: 'Back to Basic', to: '/Home', color: '#8a7424'},
   ];
 
   const [isMobile, setIsMobile] = useState();

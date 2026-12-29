@@ -1,10 +1,54 @@
 import { Link, Navigate } from 'react-router-dom';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Lenis from 'lenis';
 import './index.scss';
+import lenis from 'lenis';
 
+function About() {
+
+  return (
+    <>
+        <article>
+          <header>
+            <h1>I've always wondered, is there limits to creating?</h1>
+          </header>
+              <p>
+                I've only started learning to create things in early 2026, before, I'd never thought I'd even go this far.
+                I'm also a bit of a perfectionist, so I usually need things to be 100% how I visualize it (you know how that goes)
+                <img src="idkbro">
+                </img>
+            </p>
+            <p>
+              For Centuries
+                <img src='trustmebro'>
+                </img>
+              </p>
+        </article>
+    </>
+  );
+}
 
 export default function Home() {
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.0,
+      smoothWheel: true,
+    });
+
+    let rafId
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return() => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, [] )
+
   return (
     <main className='home-root'>
       <header className="container home-page">
@@ -22,20 +66,8 @@ export default function Home() {
         </article>
       <div className='page-background'></div>
       </header>
-      <section className='about'>
-        <h1>Whats is the meaning of lorem ipsum dolor sit amet etc</h1>
-          <article>
-               <p>
-                  For Years
-                  <img src="idkbro">
-                  </img>
-              </p>
-              <p>
-                For Centuries
-                  <img src='trustmebro'>
-                  </img>
-              </p>
-            </article>
+      <section className='aboutSection'>
+        <About/>
       </section>
     </main>
   );

@@ -1,8 +1,3 @@
-body {
-    overflow: clip;
-    max-height: 100vh;
-    max-width: 100vw;
-}
 
 .home-root {
     position: absolute;
@@ -11,8 +6,8 @@ body {
 }
 
 .home-page {
-    display: flex;
-    border: 1px solid #fff;
+    display: relative;
+    position: sticky;
     z-index: 1;
     top: 0;
 
@@ -98,10 +93,12 @@ body {
     
 }
 
-.about {
-    opacity: 0;
-    visibility: hidden;
-    overflow:clip;
+.aboutSection {
+    position: relative;
+    background: #181715;
+    width: 100vw;
+    height: 200vh;
+    z-index: 2;
 }
 
 @media (max-width: 960px) {
