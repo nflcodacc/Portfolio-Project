@@ -10,12 +10,12 @@ function About() {
   return (
     <>
         <article>
-          <header>
-            <h1>I've always wondered, is there limits to creating?</h1>
+          <header className='header-container'>
+            <h1 className='title'>I've always wondered, is there limits to creating? Yes, actually.</h1>
           </header>
-              <p>
+              <p className='t1'>
                 I've only started learning to create things in early 2026, before, I'd never thought I'd even go this far.
-                I'm also a bit of a perfectionist, so I usually need things to be 100% how I visualize it (you know how that goes)
+                I'm also a bit of a perfectionist, so I usually need things to be 100% how I visualize it (you know how that goes).
                 <img src="idkbro">
                 </img>
             </p>

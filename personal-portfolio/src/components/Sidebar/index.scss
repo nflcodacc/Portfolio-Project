@@ -13,21 +13,77 @@
     }
 }
  
-.Logo {
+    .blur {
+        min-width: 100vw;
+        min-height: 100vh;
+        position: absolute;
+        left: 0;
+        margin: 0;
+
+        &.isOpen {
+            opacity: 1;
+            transition: backdrop-filter 0.5s linear;
+            backdrop-filter: blur(4px);
+        }
+
+        &.notOpen {
+            backdrop-filter: blur(0);
+            transition: backdrop-filter 0.5s linear;
+        }
+    }
+
+.box {
     display: flex;
-    justify-content: center;
+    padding-top: 8px;
+    padding-left: 8px;
+    pointer-events: auto;
+    z-index: 10;
+    width: 200px;
+    height: 50px;
     position: absolute;
     top: 0;
-    left: 40vw;
-    border: 1px solid #f0f;
-    width: 10vw;
-    height: 50px;
-    z-index: 1000;
-    pointer-events: auto;
+    left: 0;
+
+    &.onMenu {
+        .border {
+            opacity: 0;
+        }
+
+        .spin {
+            opacity: 1;
+            stroke-dasharray: 220 30;
+            animation: infiniteLoader 1.2s infinite linear;
+        }  
+    }
+
+    &.onMenuOff {
+        .border {
+            stroke-dasharray: 250 0;
+            border: 4px solid #ebd48f;
+            opacity: 1;
+
+            &:hover{
+                opacity: 0.5;
+                fill: #421a05;
+            }
+        }
+
+        .spin {
+            opacity: 0;
+    }
+}
+
+     
 
     .logo {
         height: 50px;
         width: 50px;
+    }
+}
+
+@keyframes infiniteLoader {
+    to {
+        stroke-dashoffset: -250;
     }
 }
 
@@ -46,7 +102,6 @@
     visibility: visible;
     overflow: clip;
     min-width: 30vw;
-    border: 1px solid #000;
     min-height: 100vh;
     z-index: 3;
     position: absolute;
@@ -54,7 +109,23 @@
     top: 0;
     pointer-events: auto;
 
+    .menuBg {
+        opacity: 0;
+        width: 40vw;
+        height: 100vh;
+        transform: translateX(20vw);
+        transition: transform 0.8s linear, opacity 0.8s linear;
+        position: absolute;
+        right: 0;
+    }
+
     &.has-hovered {
+            .menuBg {
+            opacity: 1;
+            
+            transform: translateX(0);
+        }
+
         .cards-section .card {
             opacity: 1;
             visibility: visible;
@@ -64,6 +135,10 @@
     }
 
     &.has-not-hovered {
+        .menuBg {
+            transform: translateX(20vw);
+        }
+
         .cards-section .card {
             opacity: 1;
             visibility: visible;
@@ -121,11 +196,11 @@
 
             .card-text {
                 margin: 0;
-                padding-left: 16px;
+                padding-left: 20px;
                 writing-mode: vertical-lr;
                 text-orientation: upright;
                 font-family: "Coolvetica";
-                font-size: 26px;
+                font-size: 24px;
                 color: #ebd48f;
 
                 line-height: 1;
@@ -134,31 +209,31 @@
                 span {
                     display: inline-block;
                     opacity: 0;
-                    transform: translateY(-12px);
+                    transform: translateY(12px);
                     transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
                     transition-delay: 0s;
                 }
             }
 
             &:nth-child(1) {
-                --base-angle: -5deg;
-                --hover-angle: -10deg;
+                --base-angle: -6deg;
+                --hover-angle: -8deg;
                 --intial-angle: 90deg;
                 background: #421a05;
                 z-index: 6;
             }
 
             &:nth-child(2) {
-                --base-angle: -15deg;
-                --hover-angle: -20deg;
+                --base-angle: -14deg;
+                --hover-angle: -18deg;
                 --intial-angle: 100deg;
                 background: #a43108;
                 z-index: 5;
             }
 
             &:nth-child(3) {
-                --base-angle: -25deg;
-                --hover-angle: -30deg;
+                --base-angle: -22deg;
+                --hover-angle: -28deg;
                 --intial-angle: 110deg;
                 background: #8a7424;
                 z-index: 4;
