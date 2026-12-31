@@ -1,27 +1,31 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useState, useRef, useEffect } from 'react'
 import LogoL from '../../assets/images/logo_LL.png'
 import LogoSubtitle from '../../assets/images/logo_subL.png'
 import leafBg from '../../assets/images/MenuBg.png'
+import l1 from '../../assets/images/l1.png'
+import l2 from '../../assets/images/l2.png'
+import l3 from '../../assets/images/l3.png'
+import l4 from '../../assets/images/l4.png'
 import './index.scss'
 
     const leaves = [
-    {id: 1, top: '20%', duration: '1.1s', delay: '0', width: '32px', src:'comingsoon'},
-    {id: 2, top: '20%', duration: '1.1s', delay: '0', width: '32px', src:'comingsoon'},
-    {id: 3, top: '20%', duration: '1.1s', delay: '0', width: '32px', src:'comingsoon'},
-    {id: 3, top: '20%', duration: '1.1s', delay: '0', width: '32px', src:'comingsoon', isLast: true}
+    {id: 1, top: '20%', duration: '1.8s', delay: '0s', width: '74px', src:l1},
+    {id: 2, top: '25%', duration: '2,3s', delay: '0.1s', width: '96px', src:l2},
+    {id: 3, top: '30%', duration: '2.5s', delay: '0.3s', width: '86px', src:l3},
+    {id: 4, top: '18%', duration: '2.8s', delay: '0.2s', width: '106px', src:l4, isLast: true}
   ]
 
-function PopLeaves([ isOpen ]) {
+function PopLeaves({ isOpen }) {
   const [isPopping, setIsPopping] = useState(false);
 
   useEffect (() => {
-    if(isOpen && !setIsPopping) {
+    if(isOpen && !isPopping) {
       setIsPopping(true);
     }
   }, [isOpen]);
 
-  if(isPopping) return null;
+  if(!isPopping) return null;
 
   return (
     <div className='leaf-container'>
@@ -34,15 +38,20 @@ function PopLeaves([ isOpen ]) {
           '--duration': leaf.duration,
           '--delay': leaf.delay
         }}
+        onAnimationEnd={(e) => {
+          if (leaf.isLast && e.target.classList.contains('leaf-x')) {
+          setIsPopping(false);
+          }
+        }}
+
         >
           <img 
           className='leaf-y'
           src={leaf.src} 
+          alt='very cool leaf trust'
           style={{
-            '--width': leaf.width,
-            'isLast': leaf.isLast
-          }}>
-          </img>
+            '--width': leaf.width
+          }}/>
         </div>
       ))}
 
@@ -113,21 +122,32 @@ export default function Sidebar() {
     y:'100vh'
   });
   
-  
+  //For menu click
   const navigate = useNavigate();
   const overlayRef = useRef(null);
   
-    const [count, setCount] = useState(1);
-    const [hoverRef, isHover] = useHover();
+  const [count, setCount] = useState(1);
+  const [hoverRef, isHover] = useHover();
     
-    const counter = () => {
-        setCount((prevCount) => prevCount + 1);
-    };
+  const counter = () => {
+    setCount((prevCount) => prevCount + 1);
+  };
     
-    const isMenuOpen = count % 2 === 0;
-    const openCards = isMenuOpen && isHover;
+  const isMenuOpen = count % 2 === 0;
+  const openCards = isMenuOpen && isHover;
     
-  
+  //For closing sidebar on changing page
+  const location = useLocation();
+  const prevPathRef = useRef(location.pathname);
+
+  useEffect(() => {
+    if(prevPathRef.current !== location.pathname) {
+      setCount((currCount) => currCount - 1);
+      prevPathRef.current = location.current;
+    }
+  }, [location] )
+
+  //For card click
   const handleCardClick = (e, card) => {
     e.preventDefault();
     const rect = e.currentTarget.getBoundingClientRect();
@@ -197,11 +217,8 @@ export default function Sidebar() {
                 >
             </section>
 
-            <section
-            isOpen = {isMenuOpen}
-            >
-
-            </section>
+            <PopLeaves isOpen = {isMenuOpen}/>
+            
             <section 
                 aria-label="Page-Links"
                 ref={hoverRef}

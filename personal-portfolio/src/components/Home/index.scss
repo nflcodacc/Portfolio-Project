@@ -95,8 +95,8 @@
     min-height: 100vh;
 
     background-image: 
-    linear-gradient(to right, #333 1px, transparent 1px),
-    linear-gradient(to bottom, #333 1px, transparent 1px);
+    linear-gradient(to right, #000 1px, transparent 1px),
+    linear-gradient(to bottom, #000 1px, transparent 1px);
     background-size: 32px 32px;
 
     -webkit-mask-image: linear-gradient(to left, blue 20%, transparent 100%);
@@ -107,23 +107,32 @@
 .aboutSection {
     position: relative;
     background: #421a05;
-    margin-top: -10px;
-    border-top: 10px solid $Muddy;
+    margin-top: -8px;
     width: 100vw;
     height: 220vh;
     z-index: 2;
 
     .header-container {
         max-width: 100vw;
-        height: 200px;
-        background: $Cinnamon;
-        border-top: 1px solid #333;
+        height: 220px;
+        background: $Muddy;
+        border-top: 1px solid $Nectar;
+
+        .header {
+            border-top: 3px solid $Nectar;
+            margin: 0 auto;
+            width: 99vw;
+        }
 
         .title {
-            margin: 0;
-            font-size: 60px;
-            font-family: 'coolvetica';
-            color: $Muddy;
+            margin: 0 auto;
+            font-size: 96px;
+            font-family: 'Coolvetica';
+            line-height: 1;
+            word-spacing: 5px;
+            padding: 12px;
+            color: #F8F1E7;
+            font-weight: 550;
         }
     }
 
